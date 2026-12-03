@@ -1,0 +1,20 @@
+# Redirect .html extensions to clean URLs
+/about.html        /about        301
+/services.html     /services      301
+/cctv-monitoring.html    /cctv-monitoring          301
+/security-camera-installation.html    /security-camera-installation    301
+/access-control-systems.html    /access-control-systems    301
+/support.html      /support       301
+/contact.html      /contact       301
+/faq.html           /faq            301
+/service-areas.html    /service-areas    301
+/apply.html         /apply          301
+/video-request.html    /video-request    301
+/hoa-access-control.html    /hoa-access-control    301
+/blog.html          /blog           301
+/sms-privacy-policy.html    /sms-privacy-policy    301
+/sms-terms-of-service.html    /sms-terms-of-service    301
+
+# Redirect deleted products page to services
+/products           /services        301
+/products.html      /services         301

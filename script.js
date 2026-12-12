@@ -57,9 +57,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const endTimeInput = contactForm.querySelector('[name="end_time"]');
 
         if (dateInput && dateInput.value) {
-          // Convert 2026-11-20 -> November 20, 2026
-          const d = new Date(dateInput.value + 'T00:00:00');
-          const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+          // Flatpickr sends date as m/d/Y (e.g. "11/20/2026"), parse it correctly
+          var dateParts = dateInput.value.split('/');
+          var d = new Date(parseInt(dateParts[2]), parseInt(dateParts[0]) - 1, parseInt(dateParts[1]));
+          var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
           formData.set('date', months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
         }
 

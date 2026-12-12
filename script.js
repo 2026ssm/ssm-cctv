@@ -65,12 +65,24 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (startTimeInput && startTimeInput.value) {
-          // Convert 17:00 -> 5:00 PM
-          formData.set('start_time', formatTime(startTimeInput.value));
+          // Flatpickr already outputs 12h format with AM/PM (h:i K), no conversion needed
+          // Just strip seconds if present
+          var timeVal = startTimeInput.value;
+          if (timeVal.indexOf(':') === timeVal.lastIndexOf(':')) {
+            formData.set('start_time', timeVal);
+          } else {
+            formData.set('start_time', timeVal.substring(0, timeVal.lastIndexOf(':')));
+          }
         }
         if (endTimeInput && endTimeInput.value) {
-          formData.set('end_time', formatTime(endTimeInput.value));
+          var timeVal2 = endTimeInput.value;
+          if (timeVal2.indexOf(':') === timeVal2.lastIndexOf(':')) {
+            formData.set('end_time', timeVal2);
+          } else {
+            formData.set('end_time', timeVal2.substring(0, timeVal2.lastIndexOf(':')));
+          }
         }
+
       }
 
       // Determine required fields based on which form this is

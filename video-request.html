@@ -150,12 +150,8 @@
                 </div>
               </div>
               <div class="form-group">
-                <label for="company">Company Name (optional)</label>
-                <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your company name">
-              </div>
-              <div class="form-group">
-                <label for="dvr_nvr">DVR/NVR Name or Number (optional)</label>
-                <input type="text" id="dvr_nvr" name="dvr_nvr" placeholder="e.g. NVR-01 or DVR-02">
+                <label for="company">Company or HOA Name (optional)</label>
+                <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your company or HOA name">
               </div>
               <div class="form-row">
                 <div class="form-group">
@@ -168,25 +164,29 @@
                 </div>
               </div>
               <div class="form-row">
-                <div class="form-group" style="flex: 0.4;">
+                <div class="form-group" style="flex: 0.5;">
+                  <label for="dvr_nvr">DVR/NVR Name or # <span class="required">*</span></label>
+                  <input type="text" id="dvr_nvr" name="dvr_nvr" required placeholder="e.g. NVR-01" style="width: 100%;">
+                </div>
+                <div class="form-group" style="flex: 0.5;">
                   <label for="camera_number">Camera Name or # <span class="required">*</span></label>
                   <input type="text" id="camera_number" name="camera_number" required placeholder="e.g. CAM-01" style="width: 100%;">
                 </div>
-                <div class="form-group" style="flex: 0.6;">
-                  <label for="date">Date of Recording <span class="required">*</span></label>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="flex: 0.334;">
+                  <label for="date">Date <span class="required">*</span></label>
                   <input type="date" id="date" name="date" required style="width: 100%;">
                 </div>
-              </div>
-              
-              <div class="form-row">
-                <div class="form-group">
+                <div class="form-group" style="flex: 0.333;">
                   <label for="start_time">Start Time <span class="required">*</span></label>
-                  <input type="time" id="start_time" name="start_time" required>
+                  <input type="time" id="start_time" name="start_time" required style="width: 100%;">
                 </div>
-                <div class="form-group">
+                <div class="form-group" style="flex: 0.333;">
                   <label for="end_time">End Time <span class="required">*</span></label>
-                  <input type="time" id="end_time" name="end_time" required>
+                  <input type="time" id="end_time" name="end_time" required style="width: 100%;">
                 </div>
+              </div>
               </div>
               <div class="form-group">
                 <label for="message">Describe the footage you are looking for <span class="required">*</span></label>

@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (contactForm.querySelector('[name="camera_number"]')) {
         // Video request form fields
-        required = ['first_name', 'last_name', 'email', 'camera_number', 'date', 'start_time', 'end_time', 'message'];
+        required = ['first_name', 'last_name', 'email', 'dvr_nvr', 'camera_number', 'date', 'start_time', 'end_time', 'message'];
       } else if (contactForm.querySelector('[name="subject"]')) {
         // Regular contact form fields
         required = ['first_name', 'last_name', 'email', 'subject', 'message'];

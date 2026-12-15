@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const contactForm = document.getElementById('contact-form');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
 
       const formData = new FormData(contactForm);
@@ -130,6 +130,14 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
+      // Show disclaimer popup for video request form
+      if (contactForm.querySelector('[name="camera_number"]')) {
+        var disclaimerConfirmed = await showDisclaimer();
+        if (!disclaimerConfirmed) {
+          return;
+        }
+      }
+
       // Submit to Formspree via fetch
       const submitBtn = contactForm.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
@@ -155,6 +163,60 @@ document.addEventListener('DOMContentLoaded', function() {
       .finally(function() {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
+      });
+    });
+  }
+
+  // --- Disclaimer popup for video request form ---
+  function showDisclaimer() {
+    return new Promise(function(resolve) {
+      var modal = document.createElement('div');
+      modal.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:1rem;';
+      
+      var box = document.createElement('div');
+      box.style.cssText = 'background:white;border-radius:12px;padding:2rem;max-width:550px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);';
+      
+      var heading = document.createElement('h3');
+      heading.textContent = 'Please Confirm Before Submitting';
+      heading.style.cssText = 'color:var(--primary);font-size:1.25rem;font-weight:700;margin-bottom:1rem;';
+      box.appendChild(heading);
+      
+      var text = document.createElement('p');
+      text.textContent = "Please ensure the information you provide is accurate so we can extract the correct video footage for your request. We extract footage based strictly on the details submitted, so our team cannot be held responsible for incorrect dates, times, or camera selections. Please also keep in mind that video storage is limited. Most systems retain between 10 and 45 days of recordings, after which older footage is automatically overwritten. If you require additional footage for this incident in the future, it may no longer be available. If you are unsure of your system's specific retention period, please let us know and we will be happy to check for you.";
+      text.style.cssText = 'color:#444;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;';
+      box.appendChild(text);
+      
+      var btnRow = document.createElement('div');
+      btnRow.style.cssText = 'display:flex;gap:1rem;justify-content:flex-end;';
+      
+      var cancelBtn = document.createElement('button');
+      cancelBtn.textContent = 'Go Back';
+      cancelBtn.style.cssText = 'padding:0.6rem 1.5rem;background:transparent;border:2px solid #ccc;color:#666;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;';
+      cancelBtn.onclick = function() {
+        document.body.removeChild(modal);
+        resolve(false);
+      };
+      
+      var confirmBtn = document.createElement('button');
+      confirmBtn.textContent = 'I Confirm, Submit Request';
+      confirmBtn.style.cssText = 'padding:0.6rem 1.5rem;background:var(--primary);border:none;color:white;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;';
+      confirmBtn.onclick = function() {
+        document.body.removeChild(modal);
+        resolve(true);
+      };
+      
+      btnRow.appendChild(cancelBtn);
+      btnRow.appendChild(confirmBtn);
+      box.appendChild(btnRow);
+      modal.appendChild(box);
+      document.body.appendChild(modal);
+      
+      // Close on backdrop click
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          document.body.removeChild(modal);
+          resolve(false);
+        }
       });
     });
   }

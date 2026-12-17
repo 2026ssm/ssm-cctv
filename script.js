@@ -66,21 +66,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (startTimeInput && startTimeInput.value) {
           // Flatpickr already outputs 12h format with AM/PM (h:i K), no conversion needed
-          // Just strip seconds if present
+          // Add ET (Eastern Time) label so there's no timezone ambiguity
           var timeVal = startTimeInput.value;
-          if (timeVal.indexOf(':') === timeVal.lastIndexOf(':')) {
-            formData.set('start_time', timeVal);
-          } else {
-            formData.set('start_time', timeVal.substring(0, timeVal.lastIndexOf(':')));
-          }
+          var cleanStart = (timeVal.indexOf(':') === timeVal.lastIndexOf(':')) ? timeVal : timeVal.substring(0, timeVal.lastIndexOf(':'));
+          formData.set('start_time', cleanStart + ' ET');
         }
         if (endTimeInput && endTimeInput.value) {
           var timeVal2 = endTimeInput.value;
-          if (timeVal2.indexOf(':') === timeVal2.lastIndexOf(':')) {
-            formData.set('end_time', timeVal2);
-          } else {
-            formData.set('end_time', timeVal2.substring(0, timeVal2.lastIndexOf(':')));
-          }
+          var cleanEnd = (timeVal2.indexOf(':') === timeVal2.lastIndexOf(':')) ? timeVal2 : timeVal2.substring(0, timeVal2.lastIndexOf(':'));
+          formData.set('end_time', cleanEnd + ' ET');
         }
 
       }

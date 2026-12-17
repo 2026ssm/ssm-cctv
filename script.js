@@ -69,12 +69,12 @@ document.addEventListener('DOMContentLoaded', function() {
           // Add ET (Eastern Time) label so there's no timezone ambiguity
           var timeVal = startTimeInput.value;
           var cleanStart = (timeVal.indexOf(':') === timeVal.lastIndexOf(':')) ? timeVal : timeVal.substring(0, timeVal.lastIndexOf(':'));
-          formData.set('start_time', cleanStart + ' ET');
+          formData.set('start_time', cleanStart);
         }
         if (endTimeInput && endTimeInput.value) {
           var timeVal2 = endTimeInput.value;
           var cleanEnd = (timeVal2.indexOf(':') === timeVal2.lastIndexOf(':')) ? timeVal2 : timeVal2.substring(0, timeVal2.lastIndexOf(':'));
-          formData.set('end_time', cleanEnd + ' ET');
+          formData.set('end_time', cleanEnd);
         }
 
       }

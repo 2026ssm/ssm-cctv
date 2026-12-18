@@ -276,13 +276,76 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // --- Homepage quick lead form ---
+  const quickForm = document.getElementById('quick-lead-form');
+
+  if (quickForm) {
+    quickForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      quickForm.querySelectorAll('.form-error').forEach(function(el) {
+        el.classList.remove('form-error');
+      });
+
+      var hasErrors = false;
+      ['name', 'phone', 'subject'].forEach(function(field) {
+        var input = quickForm.querySelector('[name="' + field + '"]');
+        if (!input || !input.value.trim()) {
+          if (input) input.classList.add('form-error');
+          hasErrors = true;
+        }
+      });
+
+      // Need at least 10 digits for a callback number
+      var phoneInput = quickForm.querySelector('[name="phone"]');
+      if (phoneInput && phoneInput.value.trim() && phoneInput.value.replace(/\D/g, '').length < 10) {
+        phoneInput.classList.add('form-error');
+        hasErrors = true;
+      }
+
+      if (hasErrors) {
+        showFormMessage(quickForm, 'Please enter your name, a 10-digit phone number, and what you need help with.', 'error');
+        return;
+      }
+
+      var submitBtn = quickForm.querySelector('button[type="submit"]');
+      var originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      fetch(quickForm.action, {
+        method: 'POST',
+        body: new FormData(quickForm),
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Form submission failed');
+        showFormMessage(quickForm, 'Thanks! We\'ll call you back within one business day.', 'success');
+        quickForm.reset();
+      })
+      .catch(function() {
+        showFormMessage(quickForm, 'Sorry, something went wrong. Please call us at (561) 693-2624.', 'error');
+      })
+      .finally(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      });
+    });
+  }
+
   // --- Active nav link highlighting ---
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // Compare pages by name, ignoring a leading slash and any .html extension,
+  // so "/about", "about.html" and "/about.html" all match the About link.
+  function pageName(path) {
+    var name = (path || '').split('#')[0].split('?')[0].split('/').pop().replace(/\.html$/, '');
+    return name === '' || name === 'index' ? 'index' : name;
+  }
+  const currentPath = pageName(window.location.pathname);
   const navLinks = document.querySelectorAll('.nav-link');
 
   navLinks.forEach(function(link) {
     const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+    if (pageName(href) === currentPath) {
       link.classList.add('active');
     }
   });

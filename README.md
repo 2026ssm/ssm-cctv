@@ -11,7 +11,7 @@ scripts, notes and anything private out of it.
 - `_redirects`: old `.html` addresses and removed pages
 - `404.html`: shown for addresses that don't exist
 - `sitemap.xml`: list every public page here
-- After editing `styles.css`, bump the `?v=` number on its link in every page
+- After editing `styles.css` or `script.js`, bump the `?v=` number on its link in every page
   so returning visitors get the new version
 
 ## Local preview

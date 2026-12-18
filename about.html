@@ -258,7 +258,7 @@
 
   
 
-<script src="script.js"></script>
+<script src="/script.js?v=2026121801"></script>
 
 <!-- Start Pidj Chat Code -->
 <script type="text/javascript">
@@ -280,7 +280,7 @@ setTimeout(function(){var b=document.getElementById('chat-custom-btn');if(b){b.c
 </script>
 
 <!-- Custom Chat Button - covers Broadvoice default icon -->
-<div id="chat-custom-btn" onclick="if(typeof PidjOpener!=='undefined'){PidjOpener.Open();}else{var e=document.getElementById('pidj-opener');if(e){var img=e.querySelector('img');if(img){img.click();}}}">
+<div id="chat-custom-btn" role="button" tabindex="0" aria-label="Chat with us" onclick="openOfficeChat()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openOfficeChat();}">
   <img src="images/chat-icon.png" alt="Chat with us">
 </div>
 

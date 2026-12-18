@@ -3,6 +3,20 @@
    Mobile menu, form handling, smooth UX
    ============================================ */
 
+// Open the office chat (Broadvoice / Pidj, answered by the office and by SMS).
+// Opens the chat window directly: Broadvoice's own loader script is served
+// with the wrong content type, so browsers refuse to run it.
+function openOfficeChat() {
+  var url = 'https://bubble.broadvoice.com/chat/pc:20e048a5-22ce-5022-b786-1fc5341ee40c/web';
+  var height = Math.min(665, window.screen.availHeight - 25);
+  var width = 550;
+  var top = (window.screen.availHeight / 2) - (height / 2);
+  var left = (window.screen.availWidth / 2) - (width / 2);
+  var win = window.open(url, '_pidj', 'width=' + width + ',height=' + height + ',left=' + left + ',top=' + top + ',resizable=yes,scrollbars=yes');
+  // If a popup blocker stops the window, go to the chat in this tab instead.
+  if (!win) { window.location.href = url; }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
 
   // --- Mobile Menu Toggle ---

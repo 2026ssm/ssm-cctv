@@ -1,11 +1,18 @@
 # ssm-cctv
 
-Live site: Coming soon
-
-## Development
-
-Open `index.html` in your browser to preview locally.
+Source for https://ssmcctv.com (Security Systems & More).
 
 ## Deployment
 
-Automatically deployed to GitHub Pages on push to main branch.
+Pushing to `master` deploys the site through Cloudflare (static assets,
+see `wrangler.jsonc`). Every file in this repo is served publicly, so keep
+scripts, notes and anything private out of it.
+
+- `_redirects`: old `.html` addresses and removed pages
+- `404.html`: shown for addresses that don't exist
+- `sitemap.xml`: list every public page here
+
+## Local preview
+
+Serve the folder with any static server, for example `python3 -m http.server`,
+and open the page you are editing.

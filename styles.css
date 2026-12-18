@@ -1736,3 +1736,12 @@ ul.sc-gaps li { margin-bottom: 0.6rem; }
 @media (max-width: 600px) {
   .sc-lead { grid-template-columns: 1fr; }
 }
+
+/* Google review buttons under the homepage testimonials */
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}

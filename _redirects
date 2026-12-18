@@ -15,6 +15,17 @@
 /sms-privacy-policy.html    /sms-privacy-policy    301
 /sms-terms-of-service.html    /sms-terms-of-service    301
 
+/security-cameras-west-palm-beach.html    /security-cameras-west-palm-beach    301
+/security-cameras-boca-raton.html    /security-cameras-boca-raton    301
+/security-cameras-delray-beach.html    /security-cameras-delray-beach    301
+/security-cameras-boynton-beach.html    /security-cameras-boynton-beach    301
+/security-cameras-wellington.html    /security-cameras-wellington    301
+/security-cameras-palm-beach-gardens.html    /security-cameras-palm-beach-gardens    301
+/security-cameras-jupiter.html    /security-cameras-jupiter    301
+/security-cameras-fort-lauderdale.html    /security-cameras-fort-lauderdale    301
+/security-cameras-stuart.html    /security-cameras-stuart    301
+/security-cameras-port-st-lucie.html    /security-cameras-port-st-lucie    301
+
 # Redirect deleted products page to services
 /products           /services        301
 /products.html      /services         301

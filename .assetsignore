@@ -1,0 +1,11 @@
+# Files in the repo that should not be served on ssmcctv.com
+.git
+.assetsignore
+tools/
+*.py
+fix-footer.js
+update-contact.js
+update-logos.js
+README.md
+wrangler.jsonc
+schema.json

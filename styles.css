@@ -1506,6 +1506,14 @@ p:last-child { margin-bottom: 0; }
   transform: scale(1.05);
 }
 
+/* On phones, sit higher so the bubble doesn't cover buttons and form
+   fields near the bottom of the screen. */
+@media (max-width: 768px) {
+  #chat-custom-btn {
+    bottom: 100px;
+  }
+}
+
 /* Hide Broadvoice native button completely */
 #pidj-opener,
 #pidj-opener img,

@@ -1516,3 +1516,59 @@ p:last-child { margin-bottom: 0; }
   display: none !important;
   visibility: hidden !important;
 }
+
+/* ============================================
+   Homepage quick lead form
+   ============================================ */
+.quick-lead {
+  background: var(--gray-100);
+  padding: 2rem 0;
+}
+
+.quick-lead-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.quick-lead-intro h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.25rem;
+  color: var(--primary);
+}
+
+.quick-lead-intro p {
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.quick-lead-form .form-group {
+  margin-bottom: 0;
+}
+
+.quick-lead-form .form-message {
+  grid-column: 1 / -1;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 1024px) {
+  .quick-lead-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quick-lead-intro,
+  .quick-lead-submit {
+    grid-column: 1 / -1;
+  }
+  .quick-lead-submit .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-lead-form {
+    grid-template-columns: 1fr;
+  }
+}

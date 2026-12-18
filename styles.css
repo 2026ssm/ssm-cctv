@@ -1609,3 +1609,57 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.7;
   margin: 0;
 }
+
+/* ============================================
+   Sample alert report (CCTV Monitoring page)
+   ============================================ */
+.sample-report {
+  max-width: 640px;
+  margin: 0 0 2rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.sample-report figcaption {
+  padding: 0.6rem 1.25rem;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sample-report-body {
+  padding: 1.25rem;
+  background: var(--white);
+  color: var(--gray-900);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sample-report-body p { margin: 0 0 0.75rem; }
+.sample-report-body .sr-subject {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 0.85rem;
+}
+.sample-report-body .sr-subject span,
+.sample-report-body li span { color: var(--gray-600); }
+.sample-report-body .sr-title { font-size: 1.15rem; font-weight: 700; }
+.sample-report-body .sr-heading { margin: 1.25rem 0 0.5rem; font-weight: 700; }
+.sample-report-body .sr-new { color: #b91c1c; }
+.sample-report-body .sr-resolved { color: #15803d; }
+.sample-report-body .sr-access { color: #7c3aed; }
+.sample-report-body .sr-site {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+}
+.sample-report-body .sr-site p { margin: 0; }
+.sample-report-body .sr-site-name { font-weight: 700; }
+.sample-report-body .sr-device { color: var(--gray-700); font-weight: 600; }
+.sample-report-body ul { margin: 0.25rem 0 0; padding-left: 0.9rem; list-style: none; }
+.sample-report-body li span { font-size: 0.85rem; }
+.sample-report-body .sr-sign { margin: 1.25rem 0 0; }

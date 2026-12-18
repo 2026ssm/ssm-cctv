@@ -1580,3 +1580,32 @@ p:last-child { margin-bottom: 0; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================
+   FAQ sections on service pages
+   ============================================ */
+.service-faq {
+  margin: 2.5rem 0 1rem;
+}
+
+.service-faq .faq-item {
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  background: #ffffff;
+  border-radius: 8px;
+  border-left: 4px solid #e8a220;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.service-faq .faq-item h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.service-faq .faq-item p {
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin: 0;
+}

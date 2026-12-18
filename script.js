@@ -318,7 +318,9 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       if (hasErrors) {
-        showFormMessage(quickForm, 'Please enter your name, a 10-digit phone number, and what you need help with.', 'error');
+        showFormMessage(quickForm, quickForm.querySelector('select[name="subject"]')
+          ? 'Please enter your name, a 10-digit phone number, and what you need help with.'
+          : 'Please enter your name and a 10-digit phone number.', 'error');
         return;
       }
 
@@ -344,6 +346,81 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
       });
+    });
+  }
+
+  // --- System self-check (/system-check) ---
+  // Scores in the browser. Nothing is sent unless the visitor submits the form.
+  const checkForm = document.getElementById('system-check');
+
+  if (checkForm) {
+    const result = document.getElementById('sc-result');
+    const errorBox = document.getElementById('sc-error');
+
+    checkForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var gaps = [];
+      var answers = [];
+      var firstMissing = null;
+
+      checkForm.querySelectorAll('.sc-question').forEach(function(q) {
+        var picked = q.querySelector('input:checked');
+        q.classList.toggle('sc-missing', !picked);
+        if (!picked) {
+          firstMissing = firstMissing || q;
+          return;
+        }
+        answers.push(q.dataset.short + ': ' + picked.value);
+        if (picked.dataset.gap === '1') gaps.push(q);
+      });
+
+      if (firstMissing) {
+        errorBox.textContent = 'Please answer all five questions to see your result.';
+        errorBox.hidden = false;
+        firstMissing.querySelector('input').focus();
+        return;
+      }
+      errorBox.hidden = true;
+
+      var level = gaps.length === 0 ? 'good' : gaps.length <= 2 ? 'gaps' : 'risk';
+      var text = {
+        good: ['Looks good', 'Your answers show no obvious gaps. Repeat these checks every month, because systems can fail without any warning.'],
+        gaps: ['Some gaps', 'Your system may be working, but your answers show ' + (gaps.length === 1 ? 'one thing' : 'two things') + ' that could leave you without footage or control when it matters.'],
+        risk: ['At risk', 'Your answers show ' + gaps.length + ' of 5 areas that need attention. You could find out your system was not protecting you only after something happens.']
+      }[level];
+
+      document.getElementById('sc-verdict').className = 'sc-verdict sc-' + level;
+      var title = document.getElementById('sc-title');
+      title.textContent = text[0];
+      document.getElementById('sc-summary').textContent = text[1];
+
+      var list = document.getElementById('sc-gaps');
+      list.textContent = '';
+      gaps.forEach(function(q) {
+        var li = document.createElement('li');
+        var strong = document.createElement('strong');
+        strong.textContent = q.dataset.short;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(': ' + q.dataset.why));
+        list.appendChild(li);
+      });
+      document.getElementById('sc-gaps-wrap').hidden = gaps.length === 0;
+
+      document.getElementById('sc-field-result').value = text[0] + ' (' + gaps.length + ' of 5 need attention)';
+      document.getElementById('sc-field-answers').value = answers.join('\n');
+
+      checkForm.hidden = true;
+      result.hidden = false;
+      title.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('sc-restart').addEventListener('click', function() {
+      checkForm.reset();
+      result.hidden = true;
+      checkForm.hidden = false;
+      checkForm.querySelector('input').focus({ preventScroll: true });
+      checkForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 

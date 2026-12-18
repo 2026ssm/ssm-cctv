@@ -238,5 +238,29 @@ function openPortChecker(){document.getElementById('portCheckFrame').src='port-c
 function closePortChecker(){document.getElementById('portCheckModal').style.display='none';document.getElementById('portCheckFrame').src='';}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='portCheckModal')closePortChecker();});
 </script>
+  <!-- Start Pidj Chat Code -->
+  <script type="text/javascript">
+  (function() {
+  var pc = document.createElement('script'); pc.type = 'text/javascript'; pc.async = true;
+  pc.src = 'https://bubble.broadvoice.com/chat/button/pc:20e048a5-22ce-5022-b786-1fc5341ee40c:aDxza.js?t=' + Date.now() + '';
+  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(pc, s);
+  })();
+  </script>
+  <!-- End Pidj Chat Code -->
+
+<script>
+// Hide Broadvoice default button after it loads
+function hidePidjBtn(){var e=document.getElementById('pidj-opener');if(e){e.style.cssText='display:none !important;opacity:0 !important;visibility:hidden !important;pointer-events:none !important;';}}
+var obs=new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){for(var j=0;j<muts[i].addedNodes.length;j++){if(muts[i].addedNodes[j].id==='pidj-opener'||(muts[i].addedNodes[j].querySelector&&muts[i].addedNodes[j].querySelector('#pidj-opener'))){hidePidjBtn();}}}});obs.observe(document.body,{childList:true,subtree:true});
+setTimeout(hidePidjBtn,500);setTimeout(hidePidjBtn,1500);setTimeout(hidePidjBtn,3000);
+// Bounce in chat button after 1.5s
+setTimeout(function(){var b=document.getElementById('chat-custom-btn');if(b){b.classList.add('chat-bounce-in');}},1500);
+</script>
+
+  <!-- Custom Chat Button - covers Broadvoice default icon -->
+  <div id="chat-custom-btn" onclick="if(typeof PidjOpener!=='undefined'){PidjOpener.Open();}else{var e=document.getElementById('pidj-opener');if(e){var img=e.querySelector('img');if(img){img.click();}}}">
+    <img src="/images/chat-icon.png" alt="Chat with us">
+  </div>
+
 </body>
 </html>

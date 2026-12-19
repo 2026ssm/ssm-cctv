@@ -1745,3 +1745,28 @@ ul.sc-gaps li { margin-bottom: 0.6rem; }
   gap: 1rem;
   margin-top: 2rem;
 }
+
+/* Optional text message consent on the contact and homepage forms */
+.text-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--gray-600);
+  cursor: pointer;
+}
+.text-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+.text-consent a { color: var(--primary); text-decoration: underline; }
+.quick-lead-form .text-consent { grid-column: 1 / -1; margin: 0; }
+@media (min-width: 1025px) {
+  .quick-lead-form .text-consent { order: 1; }
+  .quick-lead-form .form-message { order: 2; }
+}

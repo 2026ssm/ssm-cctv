@@ -1,7 +1,0 @@
-worker.js
-wrangler.jsonc
-README.md
-.git
-.gitignore
-.wrangler
-node_modules

@@ -1,4 +1,4 @@
-// Runs only for /blog and /sitemap.xml (see run_worker_first in wrangler.jsonc).
+// Runs only for /blog and /sitemap.xml (see _routes.json).
 // The blog posts live in Soro and load with JavaScript. This gives each post its own
 // title, description, address and text in the page itself, and lists every post in the
 // sitemap, so search engines see them. If Soro is unreachable, the normal page is served.

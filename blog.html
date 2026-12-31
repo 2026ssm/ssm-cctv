@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css?v=2026121901">
+<link rel="stylesheet" href="/styles.css?v=2026123101">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,7 +59,7 @@
         <img src="logo.png" alt="Security Systems & More" class="logo-img">
         
       </a>
-      <a href="/video-request" class="header-cta" style="background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; font-weight: 600; white-space: nowrap;">Video Request</a>
+      <a href="/video-request" class="header-cta" style="background: var(--accent); color: var(--dark); padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; font-weight: 600; white-space: nowrap;">Video Request</a>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="/" class="nav-link">Home</a></li>
@@ -153,7 +153,7 @@
   <div style="max-width:600px; margin:2rem auto; background:white; border-radius:16px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.3);">
     <div style="display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; background:var(--primary); color:white;">
       <div style="font-size:1.1rem; margin:0; color:white; font-weight:700;">Port Forwarding Check</div>
-      <button onclick="closePortChecker()" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer; line-height:1; padding:0;">&times;</button>
+      <button type="button" onclick="closePortChecker()" aria-label="Close" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer; line-height:1; padding:0;">&times;</button>
     </div>
     <div style="padding:0;">
       <iframe id="portCheckFrame" src="" style="width:100%; height:600px; border:none; display:block;"></iframe>

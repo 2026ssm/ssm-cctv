@@ -1770,3 +1770,25 @@ ul.sc-gaps li { margin-bottom: 0.6rem; }
   .quick-lead-form .text-consent { order: 1; }
   .quick-lead-form .form-message { order: 2; }
 }
+
+/* Keep the whole header on screen on smaller laptops and tablets */
+@media (min-width: 901px) and (max-width: 1300px) {
+  .header-inner { gap: 0.6rem; }
+  .logo-img { height: 60px; }
+  .main-nav .nav-list { gap: 0; }
+  .nav-link { padding: 0.5rem 0.4rem; font-size: 0.9rem; }
+  .header-phone, .header-cta { font-size: 0.9rem; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .header-inner > div { display: none !important; }
+  .nav-link { padding: 0.5rem 0.3rem; font-size: 0.85rem; }
+}
+/* Phones: keep the menu button on screen (the social icons are also in the footer) */
+@media (max-width: 480px) {
+  .header-inner { gap: 0.5rem; }
+  .header-inner > div { display: none !important; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-row { grid-template-columns: minmax(0, 1fr) !important; gap: 0; }
+  .btn { white-space: normal; text-align: center; }
+  .btn-lg { padding: 0.9rem 1.25rem; }
+}

@@ -1792,3 +1792,7 @@ ul.sc-gaps li { margin-bottom: 0.6rem; }
   .btn { white-space: normal; text-align: center; }
   .btn-lg { padding: 0.9rem 1.25rem; }
 }
+
+/* Blog posts: the banner line is not the page heading, and darker dates are easier to read */
+.page-hero-heading-post { font-size: 1.75rem; font-weight: 700; }
+.soro-blog .soro-blog-card-date { color: #5b6472; }

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2026123101">
+  <link rel="stylesheet" href="/styles.css?v=2026123102">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -388,6 +388,16 @@ document.addEventListener("DOMContentLoaded", function() {
     altInput: true,
     altFormat: "h:i K",
     time_24hr: false
+  });
+  // Name the picker boxes for screen readers (phones get a separate box from the picker)
+  [["date", "Date"], ["start_time", "Start time"], ["end_time", "End time"]].forEach(function (f) {
+    var picker = document.getElementById(f[0])._flatpickr;
+    if (!picker) return;
+    [picker.altInput, picker.mobileInput].forEach(function (box) {
+      if (!box) return;
+      box.setAttribute("aria-label", f[1]);
+      box.removeAttribute("tabindex");
+    });
   });
 });
 </script>

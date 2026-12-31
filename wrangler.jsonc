@@ -1,12 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ssm-cctv",
+  "main": "worker.js",
   "compatibility_date": "2026-04-13",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/blog", "/sitemap.xml"],
     "not_found_handling": "404-page"
   },
   "compatibility_flags": [
